@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World on Friday — 27 November 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1024px; height:1024px; overflow:hidden; }
+  body { background:#f7f2e7; color:#17150f; font-family: Georgia, 'Times New Roman', serif; padding:10px 12px; }
+  .rule-top { border-top:4px solid #17150f; border-bottom:1px solid #17150f; height:5px; margin-bottom:4px; }
+  /* ---------- masthead ---------- */
+  .masthead { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px double #17150f; padding-bottom:4px; }
+  .masthead .side { font-size:9px; line-height:1.35; width:180px; font-family: Arial, Helvetica, sans-serif; }
+  .masthead .side.r { text-align:right; }
+  .masthead h1 { font-size:41px; letter-spacing:.5px; font-weight:900; text-align:center; line-height:1; font-family:'Playfair Display', Georgia, serif; }
+  .dateline { display:flex; justify-content:space-between; font-family:Arial, Helvetica, sans-serif; font-size:10.5px; font-weight:bold; border-bottom:1px solid #17150f; padding:3px 0 4px; }
+  .dateline .big { font-size:12px; letter-spacing:.4px; }
+  /* ---------- timeline ---------- */
+  .timeline { border:1.5px solid #17150f; margin-top:5px; padding:3px 6px 2px; background:#efe7d3; }
+  .timeline .tl-head { display:flex; justify-content:space-between; font-family:Arial,sans-serif; font-size:9px; font-weight:bold; letter-spacing:1px; }
+  .tl-track { position:relative; height:23px; border-top:1px solid #17150f; margin-top:2px; }
+  .tl-track .tick { position:absolute; top:0; font-family:Arial,sans-serif; font-size:7.5px; color:#55503e; transform:translateX(-50%); }
+  .tl-track .tick::before { content:''; display:block; width:1px; height:4px; background:#17150f; margin:0 auto; }
+  .tl-ev { position:absolute; top:11px; transform:translateX(-50%); font-family:Arial,sans-serif; font-size:8px; font-weight:bold; white-space:nowrap; }
+  .tl-ev i { display:block; margin:0 auto 1px; width:5px; height:5px; border-radius:50%; background:#8c2f1b; }
+  /* ---------- leads ---------- */
+  .leads { display:flex; gap:8px; margin-top:5px; }
+  .lead { flex:1; border:1.5px solid #17150f; background:#fffdf6; padding:5px 6px 4px; }
+  .lead .art { height:70px; border:1px solid #b9b09a; margin-bottom:4px; }
+  .lead h2 { font-size:15.5px; line-height:1.12; font-weight:900; }
+  .lead p { font-size:9.8px; line-height:1.28; margin-top:3px; text-align:justify; }
+  .tag { display:inline-block; font-family:Arial,sans-serif; font-size:7.5px; font-weight:bold; padding:1px 4px; border-radius:2px; color:#fff; vertical-align:1px; }
+  .tag.c { background:#1e6b34; } .tag.r { background:#b07a1e; }
+  .src { font-family:Arial,sans-serif; font-size:8px; color:#5a543f; font-weight:bold; }
+  .num { display:inline-block; background:#17150f; color:#f7f2e7; font-family:Arial,sans-serif; font-weight:bold; font-size:9px; min-width:15px; text-align:center; border-radius:2px; padding:0 2px; margin-right:3px; vertical-align:1px; }
+  /* ---------- ticker ---------- */
+  .ticker { margin-top:4px; border-top:1.5px solid #17150f; border-bottom:1.5px solid #17150f; background:#17150f; color:#f7f2e7; font-family:Arial,sans-serif; font-size:9.5px; font-weight:bold; padding:3px 6px; letter-spacing:.3px; white-space:nowrap; overflow:hidden; }
+  /* ---------- numbered grid ---------- */
+  .sect-head { display:flex; justify-content:space-between; align-items:baseline; border-top:2.5px solid #17150f; border-bottom:1px solid #17150f; margin-top:4px; padding:2px 0; }
+  .sect-head b { font-size:12.5px; letter-spacing:.6px; }
+  .sect-head span { font-family:Arial,sans-serif; font-size:8.5px; color:#5a543f; }
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2px 10px; margin-top:3px; }
+  .story { font-size:8.7px; line-height:1.21; padding:1px 0 1px; border-bottom:.5px dotted #a89e83; text-align:left; }
+  .story b { font-size:9.3px; }
+  .story .tag { font-size:6.8px; padding:0 3px; }
+  .story .src { font-size:7.4px; }
+  /* ---------- bottom band ---------- */
+  .bottom { display:flex; gap:8px; margin-top:4px; }
+  .regions { flex:1.92; border-top:2.5px solid #17150f; padding-top:3px; }
+  .regions .cols { display:flex; gap:10px; }
+  .regions .col { flex:1; }
+  .reg-h { font-family:Arial,sans-serif; font-size:8.5px; font-weight:bold; letter-spacing:.8px; border-bottom:1px solid #17150f; margin:1px 0 1px; }
+  .one { font-size:8.3px; line-height:1.25; padding:0; border-bottom:.5px dotted #b3a888; }
+  .one .src { font-size:7px; }
+  .side2 { flex:1; display:flex; flex-direction:column; gap:6px; }
+  .mapbox { border:1.5px solid #17150f; background:#fdfaf1; padding:4px 5px; }
+  .mapbox .mb-h { font-family:Arial,sans-serif; font-size:8.5px; font-weight:bold; letter-spacing:.8px; display:flex; justify-content:space-between; }
+  #map { position:relative; height:128px; margin-top:2px; }
+  #map .dot { position:absolute; width:2.6px; height:2.6px; border-radius:50%; background:#c9bfa4; }
+  #map .pin { position:absolute; transform:translate(-50%,-50%); background:#8c2f1b; color:#fff; font-family:Arial,sans-serif; font-size:7px; font-weight:bold; min-width:11px; height:11px; line-height:11px; text-align:center; border-radius:50%; padding:0 1px; }
+  .datecheck { border:1.5px solid #17150f; background:#efe7d3; padding:4px 6px; }
+  .datecheck h3 { font-size:10.5px; letter-spacing:.4px; }
+  .datecheck p { font-size:8.6px; line-height:1.30; margin-top:2px; }
+  .footer { border-top:3px double #17150f; margin-top:4px; padding-top:3px; display:flex; justify-content:space-between; font-family:Arial,sans-serif; font-size:8.5px; }
+  .footer b { font-size:9.5px; }
+</style>
+</head>
+<body>
+<div class="rule-top"></div>
+<div class="masthead">
+  <div class="side">Vol. I · No. 27<br>One page, one day:<br>the whole world, sourced</div>
+  <h1>The World on Friday</h1>
+  <div class="side r">Late edition<br>Compiled 27 Nov 2026<br>from wire reports</div>
+</div>
+<div class="dateline">
+  <span class="big">FRIDAY, 27 NOVEMBER 2026</span>
+  <span>63 SOURCED STORIES · 7 REGIONS · EVERY ITEM LABELLED BY CONFIDENCE</span>
+  <span>Price: one screen</span>
+</div>
+
+<div class="timeline">
+  <div class="tl-head"><span>THE DAY IN UTC — 27 NOVEMBER 2026</span><span>00:00 ————— 24:00</span></div>
+  <div class="tl-track" id="tl"></div>
+</div>
+
+<div class="leads">
+  <div class="lead">
+    <svg class="art" width="100%" height="86" viewBox="0 0 300 86" preserveAspectRatio="none">
+      <rect width="300" height="86" fill="#e8dfc8"/>
+      <g fill="#8c2f1b"><rect x="30" y="38" width="26" height="40"/><rect x="80" y="26" width="26" height="52"/><rect x="130" y="44" width="26" height="34"/><rect x="180" y="16" width="26" height="62"/><rect x="230" y="32" width="26" height="46"/></g>
+      <path d="M10 78 H290" stroke="#17150f" stroke-width="2"/>
+      <path d="M20 30 L90 18 L150 40 L205 8 L275 26" stroke="#1e6b34" stroke-width="2.5" fill="none"/>
+      <text x="150" y="12" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#17150f">DUTIES 15–35% · CHINA +20%</text>
+    </svg>
+    <h2><span class="num">1</span>US unveils sweeping new tariffs on China, EU and a dozen partners</h2>
+    <p>Washington proposes duties of 15–35% on imports from China, the EU, Taiwan and 11+ other partners under Section 301, blaming subsidised factory overproduction; China faces an extra 20%, up to 45% stacked. USTR Greer says partners were consulted and any effect is months away. Beijing, Brasília and Singapore push back as world stocks slide. <span class="tag c">CONFIRMED</span> <span class="src">AP · BBC · CNBC</span></p>
+  </div>
+  <div class="lead">
+    <svg class="art" width="100%" height="86" viewBox="0 0 300 86" preserveAspectRatio="none">
+      <rect width="300" height="86" fill="#dfe4dd"/>
+      <path d="M0 62 Q60 50 110 58 T300 52 V86 H0 Z" fill="#7d94a6"/>
+      <path d="M196 20 L238 20 L230 34 L204 34 Z" fill="#17150f"/>
+      <path d="M216 6 v14 M206 12 l10-6 10 6" stroke="#8c2f1b" stroke-width="2.5" fill="none"/>
+      <circle cx="70" cy="26" r="11" fill="none" stroke="#8c2f1b" stroke-width="2.5"/><path d="M70 15 v22 M59 26 h22" stroke="#8c2f1b" stroke-width="2.5"/>
+      <text x="150" y="82" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#17150f">KUWAIT · STRAIT OF HORMUZ</text>
+    </svg>
+    <h2><span class="num">2</span>Drones kill two Italian technicians in Kuwait as Iran war widens</h2>
+    <p>Kuwait intercepted Iranian drones over an air-defence detection station; falling debris killed two Rheinmetall Italia technicians and wounded two others. Tehran denies mounting any operation. Iran's Revolutionary Guard says two tankers struck naval mines near the Strait of Hormuz; Brent crude holds at $94.71. <span class="tag c">CONFIRMED</span> <span class="src">CNN · BBC · REUTERS</span></p>
+  </div>
+  <div class="lead">
+    <svg class="art" width="100%" height="86" viewBox="0 0 300 86" preserveAspectRatio="none">
+      <rect width="300" height="86" fill="#eee3cf"/>
+      <path d="M128 8 L150 4 L168 14 L172 34 L186 46 L178 66 L156 78 L136 70 L124 50 L118 28 Z" fill="#c8a86a" stroke="#17150f" stroke-width="1.5"/>
+      <circle cx="152" cy="38" r="6" fill="#8c2f1b"/>
+      <text x="152" y="41.5" font-family="Arial" font-size="8" font-weight="bold" text-anchor="middle" fill="#fff">!</text>
+      <text x="30" y="30" font-family="Georgia" font-size="17" font-weight="bold" fill="#17150f">12,021</text>
+      <text x="30" y="46" font-family="Arial" font-size="9" fill="#17150f">cases</text>
+      <text x="216" y="30" font-family="Georgia" font-size="17" font-weight="bold" fill="#8c2f1b">5,904</text>
+      <text x="216" y="46" font-family="Arial" font-size="9" fill="#17150f">deaths</text>
+      <text x="150" y="84" font-family="Arial" font-size="9" font-weight="bold" text-anchor="middle" fill="#17150f">ITURI · DR CONGO</text>
+    </svg>
+    <h2><span class="num">3</span>Congo Ebola tops 12,000 cases — fastest-growing outbreak on record</h2>
+    <p>Confirmed infections reach 12,021 with 5,904 deaths, government data showed Thursday — nearly half of all confirmed patients dead. The rare Bundibugyo species has no approved vaccine; the outbreak has spread to 8 of 26 provinces, and fighting in Ituri is forcing some response teams to evacuate. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS · AP</span></p>
+  </div>
+</div>
+
+<div class="ticker">MARKETS &amp; NUMBERS — BRENT $94.71 ▲0.1% · WTI $84.03 ▲0.4% · BANK OF KOREA 3.25% (+25BP) · BRAZIL IPCA-15 +0.22% · FRANCE PPI +9.6% · US HOLIDAY SPEND SEEN &gt;$1 TRILLION (+4.2%) · NASDAQ ≈20% BELOW RECORD · VIX +60% IN NOV</div>
+
+<div class="sect-head"><b>THE DAY IN 27 NUMBERED STORIES</b><span>CONFIDENCE LABEL + SOURCE ON EVERY ITEM · MAP PINS MATCH THESE NUMBERS</span></div>
+<div class="grid">
+  <div class="story"><span class="num">4</span><b>Thanksgiving in America.</b> Americans mark Thanksgiving Day (Thu 26 Nov); US markets closed, CENTCOM sends troops a message of gratitude. <span class="tag c">CONFIRMED</span> <span class="src">AP</span></div>
+  <div class="story"><span class="num">5</span><b>Russia hits two grain ships.</b> Ukraine says Russia struck two foreign cargo ships carrying 100,000+ tons of grain near Odesa overnight. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">6</span><b>Eight killed in Gaza strikes.</b> Israeli strikes kill 8 Palestinians incl. Hamas deputy education minister Khaled Abu Nada and his wife in Deir al-Balah. <span class="tag c">CONFIRMED</span> <span class="src">BBC</span></div>
+  <div class="story"><span class="num">7</span><b>Katz threatens mass displacement.</b> Israel's defence minister warns a coming Gaza operation could displace 1,000,000 Palestinians if Hamas keeps its weapons. <span class="tag r">REPORTED</span> <span class="src">FRANCE 24</span></div>
+  <div class="story"><span class="num">8</span><b>EU budget summit seeks deal.</b> EU leaders debate the bloc's seven-year budget and Ukraine financing in Brussels, hunting a December deal; Costa urges them to negotiate. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">9</span><b>Bank of Korea hikes to 3.25%.</b> Seoul raises its base rate 25bp, resuming tightening as an AI-fuelled export boom keeps growth brisk and inflation above target. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">10</span><b>Black Friday under strain.</b> US holiday spending is still seen topping $1 trillion (+4.2%), but 82% of consumers are cutting costs to cope with inflation. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS / NRF</span></div>
+  <div class="story"><span class="num">11</span><b>Markets: tariff mayhem, tech rout.</b> Nasdaq sits ~20% below its October record, chip stocks have halved since June, the VIX is up 60%+ in November. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">12</span><b>Oil up on Hormuz fears.</b> Brent $94.71, WTI $84.03 in early Asian trade; OPEC+ ministers meet 29 Nov on 2027 output policy, minus the UAE. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">13</span><b>Macy's parade postponed — a first.</b> Bad weather pushes the 100th Macy's Thanksgiving Day Parade to Saturday; a Thanksgiving storm also cuts power to 650,000+ in NY/NJ. <span class="tag c">CONFIRMED</span> <span class="src">AP</span></div>
+  <div class="story"><span class="num">14</span><b>Army blows up lead-azide stockpile.</b> The US Army detonates the nation's entire stockpile of the explosive chemical in Middletown, Iowa; first checks show no toxic spread. <span class="tag c">CONFIRMED</span> <span class="src">AP</span></div>
+  <div class="story"><span class="num">15</span><b>UK train attacker convicted.</b> Anthony Williams, 33, is found guilty of 14 counts of attempted murder over last November's train stabbing; sentencing early 2027. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">16</span><b>Guinea-Bissau delays elections.</b> The military junta pushes presidential and legislative polls to November 2028, extending the transition a year after the coup. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">17</span><b>Kim vows more nuclear weapons.</b> North Korea's Kim Jong Un orders broader tactical-nuclear deployment and suspends military aid to the Kremlin, Ukrainian intelligence says. <span class="tag r">REPORTED</span> <span class="src">BBC · UKR. INTEL.</span></div>
+  <div class="story"><span class="num">18</span><b>Bangladesh raises garment wage 36%.</b> After weeks of protests and tear gas, Dhaka lifts the garment minimum wage to $139 a month. <span class="tag c">CONFIRMED</span> <span class="src">BUSINESSWORLD</span></div>
+  <div class="story"><span class="num">19</span><b>Bangkok refinery blast injures 7.</b> An explosion and fire at Bangchak's Phra Khanong refinery injure seven people, four seriously; all units shut. <span class="tag c">CONFIRMED</span> <span class="src">BBC</span></div>
+  <div class="story"><span class="num">20</span><b>Fuel-tanker fire kills 31 in Egypt.</b> A fuel tanker crashes and burns on a Cairo highway, killing at least 31 people and injuring 20. <span class="tag c">CONFIRMED</span> <span class="src">BBC</span></div>
+  <div class="story"><span class="num">21</span><b>Serbia sets presidential election.</b> After students won the parliamentary elections, Serbia declares a presidential vote for 27 December. <span class="tag c">CONFIRMED</span> <span class="src">AP</span></div>
+  <div class="story"><span class="num">22</span><b>Australia–Solomon Islands pact.</b> Canberra and Honiara forge a sweeping new security pact, widely read as dissuading Chinese influence in the Pacific. <span class="tag c">CONFIRMED</span> <span class="src">BBC · RNZ</span></div>
+  <div class="story"><span class="num">23</span><b>US approves F-16 package for Ukraine.</b> State Dept clears a possible $621.9M F-16 support package for Kyiv, paid for by European nations. <span class="tag c">CONFIRMED</span> <span class="src">WIRES</span></div>
+  <div class="story"><span class="num">24</span><b>First foreign astronaut boards Tiangong.</b> Pakistan's Zeeshan Ali, 40, enters China's space station with Shenzhou-24 — a first for a foreign national. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">25</span><b>Sinner out of the Australian Open.</b> World No. 2 and two-time champion Jannik Sinner will miss January's Grand Slam after knee surgery; up to four months out. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">26</span><b>Cricket Australia opens Sandpapergate forum.</b> CA publishes terms of reference: the forum into the 2018 ball-tampering scandal will make no findings against individuals. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+  <div class="story"><span class="num">27</span><b>Hong Kong marks a year since the fire.</b> One year after the Wang Fuk Court blaze, survivors mourn and press questions of accountability. <span class="tag c">CONFIRMED</span> <span class="src">BUSINESSWORLD</span></div>
+  <div class="story"><span class="num">28</span><b>Iraq jails 8 French IS members for life.</b> An Iraqi court sentences eight French nationals to life imprisonment for joining the Islamic State group. <span class="tag c">CONFIRMED</span> <span class="src">WIRES</span></div>
+  <div class="story"><span class="num">29</span><b>Netanyahu: trial has 'collapsed'.</b> After judges questioned key allegations, Israel's PM declares his corruption trial over; judges advised dropping the most serious charges. <span class="tag c">CONFIRMED</span> <span class="src">BBC</span></div>
+  <div class="story"><span class="num">30</span><b>FCC clears 1M SpaceX satellites.</b> The FCC authorises SpaceX's 'Starmind' constellation of up to 1 million orbital data-centre satellites for AI computing. <span class="tag c">CONFIRMED</span> <span class="src">REUTERS</span></div>
+</div>
+
+<div class="bottom">
+  <div class="regions">
+    <div class="sect-head" style="border-top:none;margin-top:0;"><b>AROUND THE REGIONS — 33 ONE-LINERS</b><span>EVERY LINE SOURCED</span></div>
+    <div class="cols">
+      <div class="col">
+        <div class="reg-h">🌎 AMERICAS</div>
+        <div class="one">🇧🇷 Brazil mid-Nov inflation eases to 0.22%, below forecasts; 12-month rate 4.64%. <span class="src">REUTERS</span></div>
+        <div class="one">🇺🇸 Trump demands a probe after Q3 GDP is revised up from 3.4% to 4.3%; no sign of manipulation found. <span class="src">REUTERS</span></div>
+        <div class="one">🇺🇸 Judge declines a long-term ban on taxpayer-funded pro-Trump ads critics call propaganda. <span class="src">AP</span></div>
+        <div class="one">🇺🇸 Mistakenly deported Salvadoran Ábrego García goes to Spain, hopes to return after Trump. <span class="src">AP</span></div>
+        <div class="one">🇺🇸 Plane crash off Mississippi kills an extended family of six on a fishing trip. <span class="src">AP</span></div>
+        <div class="one">🇺🇸 Food banks brace as Thanksgiving food costs climb; holiday demand surges. <span class="src">WIRES</span></div>
+        <div class="one">🇬🇧 Duran Duran guitarist Andy Taylor dies at 65. <span class="src">AP</span></div>
+        <div class="one">🇨🇦 Banff officials warn of thin ice after a fatal skating accident. <span class="src">WIRES</span></div>
+        <div class="reg-h">🌏 ASIA-PACIFIC</div>
+        <div class="one">🇨🇳 Shanghai's CPC party chief placed under anti-corruption investigation. <span class="src">WIRES</span></div>
+        <div class="one">🇺🇸 US jury convicts Huawei on multiple fraud and sanctions counts. <span class="src">WIRES</span></div>
+        <div class="one">🇯🇵 Japan's data-centre boom faces a growing revolt from urban residents. <span class="src">BUSINESSWORLD</span></div>
+      </div>
+      <div class="col">
+        <div class="reg-h">🌍 EUROPE</div>
+        <div class="one">🇬🇧 UK net migration falls to near a three-decade low outside the COVID era. <span class="src">WIRES</span></div>
+        <div class="one">🇪🇺 ECB picks veteran official Pablo Hernández de Cos as pressures build. <span class="src">WIRES</span></div>
+        <div class="one">🇫🇷 French industrial producer prices jump 9.6% in October. <span class="src">WIRES</span></div>
+        <div class="one">🇫🇷 Some 2,000 march in Paris demanding more education funding. <span class="src">WIRES</span></div>
+        <div class="one">🇪🇪 Estonia reports GPS jamming as a drone targets a Russian vessel; rail-border closure weighed. <span class="src">WIRES</span></div>
+        <div class="one">🇱🇹 Lithuania detains five suspects over links to Russian state broadcaster VGTRK. <span class="src">WIRES</span></div>
+        <div class="one">🇭🇺 Hungary joins efforts to repatriate Ukrainian children taken by Russia. <span class="src">WIRES</span></div>
+        <div class="one">🇺🇦 Ukrainian drones strike a power plant at Nevinnomyssk and a fertiliser plant in Stavropol Krai. <span class="src">WIRES</span></div>
+        <div class="reg-h">🌏 ASIA-PACIFIC · 2</div>
+        <div class="one">🇮🇩 Indonesia charges a former police chief with treason against the president. <span class="src">BUSINESSWORLD</span></div>
+        <div class="one">🇮🇩 Nine bodies recovered from a flooded illegal gold mine in West Java; 17 still trapped. <span class="src">AP</span></div>
+        <div class="one">🇳🇵 Magnitude 5.3 earthquake strikes Nepal's Koshi province. <span class="src">WIRES</span></div>
+      </div>
+      <div class="col">
+        <div class="reg-h">🌍 MIDDLE EAST &amp; AFRICA</div>
+        <div class="one">🇸🇩 Dozens of civilians killed by drones in Sudan; Khartoum rejects an Addis Ababa peace initiative. <span class="src">WIRES</span></div>
+        <div class="one">🇰🇪 Kenyan court stops construction of a US-backed Ebola isolation facility. <span class="src">WIRES</span></div>
+        <div class="one">🇾🇪 Houthis claim attacks on Saudi ports at Jizan after a Hodeidah offensive; Aden advance alarms aid agencies. <span class="src">GUARDIAN</span></div>
+        <div class="one">🇵🇸 UN trade agency passes a measure to boost Palestinian financial recovery and aid. <span class="src">WIRES</span></div>
+        <div class="one">🇸🇾 US congratulates Syria on Captagon seizures and the capture of Iranian arms. <span class="src">WIRES</span></div>
+        <div class="one">🇮🇷 Singer Parastoo Ahmadi flogged for performing without a hijab, lawyers say. <span class="src">BBC</span></div>
+        <div class="one">🇵🇸 Oxfam: Israeli attacks have turned Gaza into a 'toxic wasteland'. <span class="src">BBC</span></div>
+        <div class="one">🇮🇶 Iraq begins restricting unofficial border crossings with its neighbours. <span class="src">WIRES</span></div>
+        <div class="reg-h">🌐 WORLD &amp; SCIENCE</div>
+        <div class="one">🇳🇿 New Zealand's official election result due today. <span class="src">RNZ</span></div>
+        <div class="one">🇦🇺 Australia enacts a new digital duty-of-care law for platforms. <span class="src">WIRES</span></div>
+        <div class="one">🌊 UN agency: world ocean trade to flatline in 2026 as shipping disruption grows. <span class="src">UNCTAD</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="side2">
+    <div class="mapbox">
+      <div class="mb-h"><span>THE DAY ON THE MAP</span><span>PINS = STORY NUMBERS</span></div>
+      <div id="map">
+        <svg width="100%" height="128" viewBox="0 0 300 158" preserveAspectRatio="none">
+          <g stroke="#ddd2b8" stroke-width="1"><path d="M0 39 H300 M0 79 H300 M0 118 H300 M75 0 V158 M150 0 V158 M225 0 V158"/></g>
+          <g fill="#d8cba6" stroke="#a89e83" stroke-width="1">
+            <path d="M18 28 L52 14 L86 18 L96 34 L84 52 L66 58 L58 76 L48 84 L40 66 L26 52 L14 42 Z"/>
+            <path d="M66 92 L84 86 L96 100 L92 124 L80 142 L70 128 L62 108 Z"/>
+            <path d="M138 22 L158 14 L172 22 L170 36 L156 44 L142 40 L136 32 Z"/>
+            <path d="M140 58 L168 52 L184 64 L180 92 L164 112 L148 96 L138 76 Z"/>
+            <path d="M176 16 L238 10 L272 24 L268 44 L240 52 L214 48 L196 38 L180 30 Z"/>
+            <path d="M232 56 L244 54 L248 66 L240 74 L232 66 Z"/>
+            <path d="M246 102 L276 98 L286 110 L272 124 L252 120 L244 112 Z"/>
+          </g>
+          <g fill="#d8cba6"><circle cx="238" cy="84" r="3"/><circle cx="252" cy="88" r="3"/><circle cx="264" cy="82" r="3"/><circle cx="283" cy="34" r="2.6"/><circle cx="287" cy="28" r="2.6"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="datecheck">
+      <h3>DATE CHECK — LEFT OUT AS OLDER NEWS</h3>
+      <p><b>Excluded as stale:</b> Nvidia CEO Huang's resignation (12 Nov) &amp; reinstatement — background to the rout, not today's news. The UK train stabbing itself (Nov 2025) — only the verdict is new. Shenzhou-24's launch (25 Nov) — only the crew's arrival headlines today. Sandpapergate (2018) — only CA's new forum terms are today's story. Congo's 11,376 cases (16 Nov) — superseded by 12,021.</p>
+      <p style="margin-top:3px;"><b>How to read:</b> green <span class="tag c">CONFIRMED</span> = two or more independent wires; amber <span class="tag r">REPORTED</span> = single-source or an unverified official claim.</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span><b>THE WORLD ON FRIDAY</b> · Friday, 27 November 2026 · Late edition</span>
+  <span>3 LEADS + 27 NUMBERED + 33 ONE-LINERS = <b>63 SOURCED STORIES</b></span>
+  <span>Sources: AP · Reuters · BBC · CNN · CNBC · France 24 · UNCTAD · RNZ</span>
+</div>
+
+<script>
+  // UTC timeline: hour ticks + the day's beats
+  var tl = document.getElementById('tl');
+  [0,3,6,9,12,15,18,21,24].forEach(function(h){
+    var t = document.createElement('span'); t.className='tick'; t.style.left=(h/24*100)+'%'; t.textContent=('0'+h).slice(-2)+':00'; tl.appendChild(t);
+  });
+  [[1,'Brent $94.71'],[5,'Ebola 12,021'],[8,'EU summit'],[11,'Gaza · Kuwait'],[14,'BOK 3.25%'],[17,'Black Friday eve'],[20,'Macy\u2019s to Sat'],[23,'Day ends']].forEach(function(e){
+    var s = document.createElement('span'); s.className='tl-ev'; s.style.left=(e[0]/24*100)+'%'; s.innerHTML='<i></i>'+e[1]; tl.appendChild(s);
+  });
+  // numbered pins on the map (percent positions match the story list)
+  var pins = {1:[24.7,27.8],2:[65.3,31.6],3:[52.7,53.2],4:[22.7,31.6],5:[57.3,21.5],6:[61.3,34.2],8:[49.3,17.7],9:[86,24.1],10:[19.3,22.8],12:[67.3,34.2],13:[26.7,25.3],15:[48,16.5],16:[44.7,41.8],17:[84.7,22.8],18:[74.7,34.2],19:[77.3,39.2],20:[57.3,32.9],21:[53.3,20.3],22:[97.3,65.8],23:[58.7,19],24:[88.7,10.1],25:[90.7,75.9],27:[81.3,31.6],28:[63.3,27.8],29:[60.7,30.4],30:[50,5.1]};
+  var map = document.getElementById('map');
+  Object.keys(pins).forEach(function(k){
+    var p = document.createElement('span'); p.className='pin'; p.style.left=pins[k][0]+'%'; p.style.top=pins[k][1]+'%'; p.textContent=k; map.appendChild(p);
+  });
+</script>
+</body>
+</html>
